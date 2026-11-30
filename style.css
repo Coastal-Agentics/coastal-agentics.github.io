@@ -78,6 +78,8 @@ p { margin: 0; }
   color: var(--overlap);
 }
 .site-header nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1.5rem; }
+/* On wide screens these rows disappear and the five links stay one flex row. */
+.nav-row { display: contents; }
 .site-header nav a {
   display: inline-flex;
   align-items: center;
@@ -435,16 +437,32 @@ h2 {
   .brand img { width: 42px; height: 42px; }
   .brand-name { font-size: 1.22rem; }
   .site-header { padding-top: 1rem; }
-  /* Nav: one row under the brand, five targets at least 44px tall. */
+  /* Phone nav: two rows under the brand. Five nowrap labels cannot share one
+     line from 320px to 430px; shrinking the links made the words paint over
+     each other. Row 1 is the site sections. Row 2 is Play the sim and Contact.
+     Links do not shrink, so each label stays fully readable. */
   .site-header { gap: 0.35rem; }
   .site-header nav {
     width: 100%;
+    flex-direction: column;
+    align-items: stretch;
     flex-wrap: nowrap;
-    justify-content: space-between;
-    gap: 0.25rem;
+    gap: 0;
   }
-  .site-header nav a { font-size: 0.86rem; min-width: 44px; justify-content: center; }
-  .site-header nav a.nav-cta { padding: 0 0.7rem; }
+  .nav-row {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    column-gap: 0.75rem;
+  }
+  .site-header nav a {
+    flex: 0 0 auto;
+    width: max-content;
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: flex-start;
+  }
   .hero-ctas .btn, .closer-ctas .btn, .pow-actions .btn { width: auto; }
   /* Reel on phones: one compact Sound on button (Play there starts the music anyway). */
   .film-controls .video-toggle { display: none !important; }
@@ -472,6 +490,17 @@ h2 {
 /* Current page in the primary nav */
 .site-header nav a[aria-current="page"] {
   border-bottom: 2px solid var(--a);
+}
+/* On phones the link box is a full row tall, so a bottom border would sit on
+   the next row (and on the Contact pill). Underline the word instead. */
+@media (max-width: 640px) {
+  .site-header nav a[aria-current="page"] {
+    border-bottom: 0;
+    text-decoration: underline;
+    text-decoration-color: var(--a);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.22rem;
+  }
 }
 
 /* Writing index and posts */
