@@ -104,11 +104,15 @@ def header(prefix: str, current: str) -> str:
       <span class="brand-name">Coastal Agentics</span>
     </a>
     <nav aria-label="Primary">
-      {link("Work", prefix + "#work")}
-      {link("Proof of Work", prefix + "writing/proof-of-work/")}
-      {link("Videos", prefix + "videos/")}
-      <a href="https://coastal-agentics.github.io/arena/tbd/">Play the sim</a>
-      <a class="nav-cta" href="{prefix}#work-with-us">Contact</a>
+      <div class="nav-row">
+        {link("Work", prefix + "#work")}
+        {link("Proof of Work", prefix + "writing/proof-of-work/")}
+        {link("Videos", prefix + "videos/")}
+      </div>
+      <div class="nav-row">
+        <a href="https://coastal-agentics.github.io/arena/tbd/">Play the sim</a>
+        <a class="nav-cta" href="{prefix}#work-with-us">Contact</a>
+      </div>
     </nav>
   </header>'''
 
