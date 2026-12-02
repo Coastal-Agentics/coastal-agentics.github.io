@@ -2,9 +2,8 @@
 """Builds the site pages. Run: python3 _src/build.py (from the site root).
 
 Internal links and assets are relative to each page (the `p` prefix), so the
-same files work at the domain root and from a subpath such as
-/site-v2-preview/. Arena, Nyborgs and GitHub stay absolute: they are other
-sites. Proof of Work entries stay under writing/ and are linked relatively.
+same files work at the domain root and from a subpath. GitHub stays absolute.
+Proof of Work entries stay under writing/ and are linked relatively.
 
 Media that already lived in this repo is referenced in place (reel, TBD film,
 sim clips, Proof of Work still) instead of copied a second time.
@@ -13,8 +12,6 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIVE = "https://coastal-agentics.github.io"
 GH = "https://github.com/Coastal-Agentics"
-ARENA = LIVE + "/arena/play/"
-TBDSIM = LIVE + "/arena/tbd/"
 PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>'
 
 def pow_entry(p):
@@ -75,7 +72,7 @@ def header(p, cur):
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu">
 <div class="sheet-top"><a class="brand" href="{p}"><img src="{p}assets/logo.svg" alt="" width="34" height="34">Coastal Agentics</a><button class="menu-btn" type="button" style="display:inline-flex">Close</button></div>
 <nav aria-label="Menu">{big}</nav>
-<p class="sheet-foot">Savannah, Georgia · <a href="{ARENA}">Play the arena</a> · <a href="{TBDSIM}">Fly TBD</a></p>
+<p class="sheet-foot">Savannah, Georgia</p>
 </div>'''
 
 def footer(p):
@@ -83,7 +80,6 @@ def footer(p):
 <div class="ftr-grid">
 <div><a class="brand" href="{p}"><img src="{p}assets/logo.svg" alt="" width="34" height="34">Coastal Agentics</a><p style="margin-top:.8rem;max-width:22rem">Good behavior, by design. Behavioral design for agents, from Savannah, Georgia.</p></div>
 <div><h4>Explore</h4><ul><li><a href="{p}work/">Work</a></li><li><a href="{p}proof-of-work/">Proof of Work</a></li><li><a href="{p}videos/">Videos</a></li><li><a href="{p}about/">About</a></li></ul></div>
-<div><h4>Play</h4><ul><li><a href="{ARENA}">Nyborg arena</a></li><li><a href="{TBDSIM}">Fly TBD (physics sim)</a></li></ul></div>
 <div><h4>Follow</h4><ul><li><a href="{pow_rss(p)}">Proof of Work RSS</a></li><li><a href="{GH}">GitHub</a></li><li><a href="{p}#contact">Contact</a></li></ul></div>
 </div>
 <div class="ftr-bottom"><span>Savannah, Georgia · Founded October 1, 2026</span><span>Every clip is labeled: trained, pretrained, scripted or concept.</span></div>
@@ -136,18 +132,11 @@ def cases(p):
  <div class="case-copy rv d1"><p class="meta"><span>01</span><span>Concept animation</span><span>Working name TBD</span></p>
   <h3>Our first robotic system.</h3>
   <p>We've begun development on our first robotic system: a small robot that rolls on the ground and flies over obstacles like stairs.</p>
-  <div class="ctas"><a class="btn" href="{p}work/tbd.html">See the project</a><a class="btn btn-ghost" href="{TBDSIM}">Fly it in the sim</a></div></div>
-</article>
-<article class="case">
- <div class="case-media rv"><a class="shot" href="{ARENA}"><img src="{p}media/img/nyborg-app.png" alt="The Nyborg app: build a character, then send it into the arena." loading="lazy" decoding="async"><span class="badge">Playable · in the browser</span></a></div>
- <div class="case-copy rv d1"><p class="meta"><span>02</span><span>Play</span><span>Nyborg arena</span></p>
-  <h3>A world you can step into.</h3>
-  <p>Make a Nyborg, then enter the arena. Agents learn here every night, and you can play against them. A different way to encounter our work: by playing.</p>
-  <div class="ctas"><a class="btn" href="{ARENA}">Enter the arena</a><a class="btn btn-ghost" href="{LIVE}/nyborgs/">Meet Nyborg</a></div></div>
+  <div class="ctas"><a class="btn" href="{p}work/tbd.html">See the project</a></div></div>
 </article>
 <article class="case">
  <div class="case-media rv">{film(p,"media/work/waypoint","media/work/waypoint.jpg","Simulation · trained","trained waypoint clip","Simulation. A quadruped follows waypoints through a warehouse scene. Labeled Trained on screen.",webm=False)}</div>
- <div class="case-copy rv d1"><p class="meta"><span>03</span><span>Simulation · trained</span></p>
+ <div class="case-copy rv d1"><p class="meta"><span>02</span><span>Simulation · trained</span></p>
   <h3>A space to test.</h3>
   <p>Making behavior visible, beginning with simulated environments. Here, waypoint navigation trained in a warehouse scene.</p>
   <div class="ctas"><a class="btn btn-ghost" href="{p}videos/">All clips</a></div></div>
@@ -233,7 +222,7 @@ def home():
 </div></section>
 <section class="sec" id="work"><div class="wrap">
  <p class="kicker rv"><span class="n">03</span> Selected work</p>
- <div class="sec-head"><h2 class="rv"><span class="line">A space to test.</span><span class="line">A way to understand.</span></h2><p class="rv d1">Making behavior visible, beginning with simulated environments, a concept robot and a world you can play.</p></div>
+ <div class="sec-head"><h2 class="rv"><span class="line">A space to test.</span><span class="line">A way to understand.</span></h2><p class="rv d1">Making behavior visible, beginning with simulated environments and a concept robot.</p></div>
  {cases(p)}
  <p style="margin-top:3rem" class="rv"><a class="tlink" href="work/">All work <span>→</span></a></p>
 </div></section>
@@ -265,10 +254,6 @@ def tbd():
 <p class="caption"><span>Concept animation · keyframed in Blender · not a physics simulation</span><span>Working name TBD</span></p></div>
 <section class="sec"><div class="wrap">
 <div class="results rv"><div><b>01</b><span>Status</span><em>Concept and early design</em></div><div><b>2</b><span>Ways to move</span><em>Roll, then fly</em></div><div><b>1</b><span>Browser physics sim</span><em>Estimated parameters</em></div><div><b>TBD</b><span>Name</span><em>Working name</em></div></div>
-</div></section>
-<section class="sec" style="padding-top:0"><div class="wrap grid2">
-<div class="rv"><a class="shot" href="{TBDSIM}"><img src="{p}media/tbd-sim.jpg" alt="TBD in a browser physics sim, flying over a short staircase. Estimated parameters, not measured." loading="lazy"><span class="badge">Physics sim · estimated</span></a></div>
-<div class="rv d1 case-copy"><p class="meta"><span>Play</span></p><h3>Fly TBD in your browser.</h3><p>A browser physics sim with estimated parameters, not measured ones. Roll up to the stairs, then fly to the top.</p><div class="ctas"><a class="btn" href="{TBDSIM}">Play the sim</a></div></div>
 </div></section>
 <section class="sec" style="padding-top:0"><div class="wrap">
 <p class="kicker rv">Next</p><div class="sec-head"><h2 class="rv">From concept to a real demo.</h2><p class="rv d1">Placeholder for Nye: link the real-life demo one-pager here once it's approved.</p></div>

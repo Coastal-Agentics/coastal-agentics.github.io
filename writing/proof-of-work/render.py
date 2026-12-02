@@ -111,7 +111,6 @@ def header(prefix: str, current: str) -> str:
         {link("Videos", prefix + "videos/")}
       </div>
       <div class="nav-row">
-        <a href="https://coastal-agentics.github.io/arena/tbd/">Play the sim</a>
         <a class="nav-cta" href="{prefix}#work-with-us">Contact</a>
       </div>
     </nav>
