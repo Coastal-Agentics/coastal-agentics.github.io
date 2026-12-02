@@ -6,8 +6,9 @@ Usage, from this directory:
     python3 render.py
 
 Reads entries/*.yml (except the template), writes one HTML page per entry,
-the series landing page, the series feed, writing/index.html, writing/feed.xml,
-and the 'Latest from Proof of Work' strip on the homepage (between the pow-latest markers).
+the series landing page, the series feed, writing/index.html, and writing/feed.xml.
+If index.html still has pow-latest markers, the homepage strip is updated too.
+The v2 homepage is built by _src/build.py and has no markers, so it is left alone.
 Newest entries are listed first. Draft entries are rendered with a note, but
 they are left out of the public indexes and RSS feeds until `draft` is false.
 """

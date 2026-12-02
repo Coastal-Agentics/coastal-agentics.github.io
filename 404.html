@@ -30,8 +30,36 @@
 </svg>
     <p class="eyebrow">404 · Not found</p>
     <h1>This page drifted out with the tide.</h1>
-    <p>The page you are looking for is not here. <a href="/">Back to Coastal Agentics</a></p>
+    <p>The page you are looking for is not here. <a id="home-link" href="/">Back to Coastal Agentics</a></p>
     <p>Savannah, Georgia · Founded October 1, 2026</p>
   </main>
+  <script>
+    // Pages serves this file at the missing URL, so a relative home link would
+    // be wrong. Walk up the path until assets/site.js exists. That finds the
+    // site root at / and also when the site is hosted under a subpath.
+    (function () {
+      var link = document.getElementById("home-link");
+      var path = location.pathname;
+      if (path.slice(-1) !== "/") path = path.replace(/[^/]*$/, "");
+      var dirs = [];
+      var guard = 0;
+      while (path && guard++ < 12) {
+        dirs.push(path);
+        if (path === "/") break;
+        var next = path.replace(/[^/]+\/$/, "");
+        path = next || "/";
+      }
+      var i = 0;
+      function tryNext() {
+        if (i >= dirs.length) return;
+        var base = dirs[i++];
+        fetch(base + "assets/site.js", { method: "HEAD" }).then(function (res) {
+          if (res.ok) link.href = base;
+          else tryNext();
+        }).catch(tryNext);
+      }
+      tryNext();
+    })();
+  </script>
 </body>
 </html>
