@@ -91,13 +91,14 @@ def footer(p):
 
 def closer(p):
     # work-with-us keeps the contact link used by the existing writing pages.
+    # email_off / email_on keep the address a real mailto on the review tunnel.
     return f'''<section id="contact" class="closer"><div class="wrap" id="work-with-us">
 <p class="kicker rv"><span class="n">—</span> Work with us</p>
 <div class="row" style="margin-top:1.2rem">
 <h2 class="rv"><span class="line">Better behavior.</span><span class="line">Shared possibility.</span></h2>
 <div class="rv d1" style="display:grid;gap:1.2rem">
 <p>We work alongside organizations, communities and industry on how intelligent systems fit the places they serve, through research partnerships and field work.</p>
-<div class="ctas"><span class="todo" title="Placeholder: no public email exists yet">Email us · address to come</span><a class="btn btn-ghost" href="{GH}">GitHub</a></div>
+<div class="ctas"><!--email_off--><a class="btn" href="mailto:hello@coastalagentics.com">hello@coastalagentics.com</a><!--email_on--><a class="btn btn-ghost" href="{GH}">GitHub</a></div>
 </div></div></div></section>'''
 
 # ---------- Clip data (credits copied from the live Videos page) ----------
@@ -132,7 +133,7 @@ def cases(p):
  <div class="case-copy rv d1"><p class="meta"><span>01</span><span>Concept animation</span><span>Working name TBD</span></p>
   <h3>Our first robotic system.</h3>
   <p>We've begun development on our first robotic system: a small robot that rolls on the ground and flies over obstacles like stairs.</p>
-  <div class="ctas"><a class="btn" href="{p}work/tbd.html">See the project</a></div></div>
+  <div class="ctas"><a class="btn" href="{p}work/tbd.html">See the project</a><a class="btn btn-ghost" href="{p}work/tbd-sim/">Try the simulator</a></div></div>
 </article>
 <article class="case">
  <div class="case-media rv">{film(p,"media/work/waypoint","media/work/waypoint.jpg","Simulation · trained","trained waypoint clip","Simulation. A quadruped follows waypoints through a warehouse scene. Labeled Trained on screen.",webm=False)}</div>
@@ -255,6 +256,13 @@ def tbd():
 <section class="sec"><div class="wrap">
 <div class="results rv"><div><b>01</b><span>Status</span><em>Concept and early design</em></div><div><b>2</b><span>Ways to move</span><em>Roll, then fly</em></div><div><b>1</b><span>Browser physics sim</span><em>Estimated parameters</em></div><div><b>TBD</b><span>Name</span><em>Working name</em></div></div>
 </div></section>
+<section class="sec" style="padding-top:0"><div class="wrap">
+<div class="rv" style="max-width:36rem;display:grid;gap:.9rem">
+<p class="kicker"><span class="n">Simulation</span> Estimated parameters</p>
+<h2>Try the simulator.</h2>
+<p>A browser physics simulation of TBD, working name. Estimated parameters, not measured. It is not the concept animation above.</p>
+<div class="ctas"><a class="btn" href="tbd-sim/">Try the simulator</a></div>
+</div></div></section>
 <section class="sec" style="padding-top:0"><div class="wrap">
 <p class="kicker rv">Next</p><div class="sec-head"><h2 class="rv">From concept to a real demo.</h2><p class="rv d1">Placeholder for Nye: link the real-life demo one-pager here once it's approved.</p></div>
 </div></section>

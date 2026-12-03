@@ -14,13 +14,14 @@ This repository is the company site, served at <https://coastal-agentics.github.
 | --- | --- |
 | `/` | Home: hero loop, what we do, Proof of Work #1 chapters, selected work, beliefs, work with us |
 | `/work/` | Selected work |
-| `/work/tbd.html` | TBD case study (working name). Concept animation |
+| `/work/tbd.html` | TBD case study (working name). Concept animation, plus a link to the simulator |
+| `/work/tbd-sim/` | The existing browser physics simulation. Estimated parameters, not measured |
 | `/proof-of-work/` | Series index for the redesign |
 | `/writing/proof-of-work/` | Existing series index, entry pages, and RSS. These URLs stay |
 | `/videos/` | Demo reel with sound, plus labeled clips |
 | `/about/` | Mission, pillars, principles. No People section, on purpose |
 
-The "Email us" control is a placeholder (`Email us · address to come`). There is no public address yet.
+The contact address is <hello@coastalagentics.com>.
 
 ## Build
 
