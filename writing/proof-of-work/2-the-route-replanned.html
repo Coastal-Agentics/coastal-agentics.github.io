@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Proof of Work #2: The route replanned. The shove still dropped robots.</title>
-  <meta name="description" content="Pierce and Krithin ran Unitree G1 clips in simulation. A planned route replans when an obstacle appears. A scripted arm and hand pick and place on a fixed base. Learned legs carry a tote to a cart while scripted arms hold on, and that walk is shown at twice speed. Eight simulated humanoids take the same shove. Every clip on this page is a simulation.">
+  <title>Proof of Work #2: Humanoids that replan, carry and take a shove</title>
+  <meta name="description" content="These are simulation clips of a Unitree G1 that replans, carries, and takes a shove. Pierce filmed the reroute, the pick-and-place, and the carry. Krithin ran the shove and the drawn-obstacle route. Every clip on this page is a simulation.">
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#FFFFFF">
   <meta name="color-scheme" content="light">
   <link rel="canonical" href="https://coastal-agentics.github.io/writing/proof-of-work/2-the-route-replanned.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Coastal Agentics">
-  <meta property="og:title" content="Proof of Work #2: The route replanned. The shove still dropped robots.">
-  <meta property="og:description" content="Pierce and Krithin ran Unitree G1 clips in simulation. A planned route replans when an obstacle appears. A scripted arm and hand pick and place on a fixed base. Learned legs carry a tote to a cart while scripted arms hold on, and that walk is shown at twice speed. Eight simulated humanoids take the same shove. Every clip on this page is a simulation.">
+  <meta property="og:title" content="Proof of Work #2: Humanoids that replan, carry and take a shove">
+  <meta property="og:description" content="These are simulation clips of a Unitree G1 that replans, carries, and takes a shove. Pierce filmed the reroute, the pick-and-place, and the carry. Krithin ran the shove and the drawn-obstacle route. Every clip on this page is a simulation.">
   <meta property="og:url" content="https://coastal-agentics.github.io/writing/proof-of-work/2-the-route-replanned.html">
   <meta property="og:image" content="https://coastal-agentics.github.io/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Proof of Work #2: The route replanned. The shove still dropped robots.">
-  <meta name="twitter:description" content="Pierce and Krithin ran Unitree G1 clips in simulation. A planned route replans when an obstacle appears. A scripted arm and hand pick and place on a fixed base. Learned legs carry a tote to a cart while scripted arms hold on, and that walk is shown at twice speed. Eight simulated humanoids take the same shove. Every clip on this page is a simulation.">
+  <meta name="twitter:title" content="Proof of Work #2: Humanoids that replan, carry and take a shove">
+  <meta name="twitter:description" content="These are simulation clips of a Unitree G1 that replans, carries, and takes a shove. Pierce filmed the reroute, the pick-and-place, and the carry. Krithin ran the shove and the drawn-obstacle route. Every clip on this page is a simulation.">
   <link rel="stylesheet" href="../../style.css">
   <link rel="alternate" type="application/rss+xml" title="Coastal Agentics: Proof of Work" href="feed.xml">
   <script src="../../home.js" defer></script>
@@ -44,22 +44,24 @@
     <article class="article">
       <a class="back-link" href="./">← Proof of Work</a>
       <p class="post-meta">Proof of Work #2 · 13 December 2026 · Coastal Agentics · Simulation · trained, scripted</p>
-      <h1>Proof of Work #2: The route replanned. The shove still dropped robots.</h1>
-      <p class="lede">Pierce and Krithin ran Unitree G1 clips in simulation. A planned route replans when an obstacle appears. A scripted arm and hand pick and place on a fixed base. Learned legs carry a tote to a cart while scripted arms hold on, and that walk is shown at twice speed. Eight simulated humanoids take the same shove. Every clip on this page is a simulation.</p>
+      <h1>Proof of Work #2: Humanoids that replan, carry and take a shove</h1>
+      <p class="lede">These are simulation clips of a Unitree G1 that replans, carries, and takes a shove. Pierce filmed the reroute, the pick-and-place, and the carry. Krithin ran the shove and the drawn-obstacle route. Every clip on this page is a simulation.</p>
       <div class="facts">
         <div>
           <h2>What worked</h2>
-          <p>On the reroute clip, an obstacle appears mid-walk and the robot replans. In the push test, the push-fine-tuned policy fell in 46 of 256 test episodes. The original Gate 1 policy fell in 137 of 256.</p>
+          <p>The G1 replans around an obstacle that appears mid-walk, and fine-tuning for pushes cut falls from 137 to 46 of 256 test episodes.</p>
         </div>
         <div>
           <h2>What failed</h2>
-          <p>The original Gate 1 policy fell in 137 of 256 test episodes. The push-fine-tuned policy still fell in 46 of 256.</p>
+          <p>The fine-tuned policy still fell in 46 of 256. The pick-and-place only works with a fixed base and scripted arms, and the carry uses scripted arms.</p>
         </div>
         <div>
           <h2>Next step</h2>
           <p>Put walking and hands together on one robot.</p>
         </div>
       </div>
+      <h2>Reroute</h2>
+      <p>Learned walking on a planned route: an obstacle appears mid-walk and the robot replans. The ring is visual only.</p>
       <figure class="film">
         <div class="film-frame">
           <video
@@ -69,20 +71,18 @@
             preload="none"
             poster="../../media/pow/g1-reroute.jpg"
             controls
-            aria-label="Simulation. Trained. Learned walking with a planned route.">
+            aria-label="Simulation · trained. Learned walking on a planned route. An obstacle appears mid-walk and the robot replans. The ring is visual only.">
             <source src="../../media/pow/g1-reroute.mp4" type="video/mp4">
-            Simulation. Trained. Learned walking with a planned route.
+            Simulation · trained. Learned walking on a planned route. An obstacle appears mid-walk and the robot replans. The ring is visual only.
           </video>
           <p class="film-badge" aria-hidden="true">Simulation</p>
           <button class="video-toggle" type="button"><span data-label>Play</span></button>
         </div>
         <h2>Reroute</h2>
-        <p class="credit">Pierce. An obstacle appears mid-walk and the robot replans. The ring is visual only.</p>
+        <p class="credit">Simulation · trained<br>Credit: Pierce</p>
       </figure>
-      <h2>Reroute</h2>
-      <p>This clip is from Pierce&#x27;s Humanoid Showcase capture. It is a simulation. The walking is learned, on a planned route: trained. An obstacle appears mid-walk and the robot replans.       The ring is visual only.</p>
       <h2>Pick-and-place</h2>
-      <p>This clip is from Pierce&#x27;s Humanoid Showcase capture. It is a simulation. The arm and hand are scripted. The base is fixed.</p>
+      <p>A scripted arm and hand pick and place on a fixed base.</p>
       <figure class="film">
         <div class="film-frame">
           <video
@@ -92,18 +92,18 @@
             preload="none"
             poster="../../media/pow/g1-pick.jpg"
             controls
-            aria-label="Simulation. Scripted arm and hand. Fixed base.">
+            aria-label="Simulation · scripted. A scripted arm and hand pick and place on a fixed base.">
             <source src="../../media/pow/g1-pick.mp4" type="video/mp4">
-            Simulation. Scripted arm and hand. Fixed base.
+            Simulation · scripted. A scripted arm and hand pick and place on a fixed base.
           </video>
           <p class="film-badge" aria-hidden="true">Simulation</p>
           <button class="video-toggle" type="button"><span data-label>Play</span></button>
         </div>
         <h2>Pick-and-place</h2>
-        <p class="credit">Pierce. Scripted arm and hand. The base is fixed.</p>
+        <p class="credit">Simulation · scripted<br>Credit: Pierce</p>
       </figure>
       <h2>Carry</h2>
-      <p>This clip is from Pierce&#x27;s Humanoid Showcase capture. It is a simulation. The legs are learned, so this part is trained, and the arms are scripted. The robot walks while carrying a tote to a cart. The walk phase is shown at 2x speed.</p>
+      <p>Learned legs and scripted arms walk a tote to a cart. The walk phase is shown at 2x speed.</p>
       <figure class="film">
         <div class="film-frame">
           <video
@@ -113,18 +113,18 @@
             preload="none"
             poster="../../media/pow/g1-carry.jpg"
             controls
-            aria-label="Simulation. Trained legs. Scripted arms. The walk phase is shown at 2x speed.">
+            aria-label="Simulation · trained, scripted. Learned legs and scripted arms. The walk phase is shown at 2x speed.">
             <source src="../../media/pow/g1-carry.mp4" type="video/mp4">
-            Simulation. Trained legs. Scripted arms. The walk phase is shown at 2x speed.
+            Simulation · trained, scripted. Learned legs and scripted arms. The walk phase is shown at 2x speed.
           </video>
           <p class="film-badge" aria-hidden="true">Simulation</p>
           <button class="video-toggle" type="button"><span data-label>Play</span></button>
         </div>
         <h2>Carry</h2>
-        <p class="credit">Pierce. Learned legs and scripted arms. Walking while carrying a tote to a cart. The walk phase is shown at 2x speed.</p>
+        <p class="credit">Simulation · trained, scripted<br>Credit: Pierce</p>
       </figure>
       <h2>Push</h2>
-      <p>This clip is Krithin&#x27;s. It is a simulation. The policies are trained. Eight simulated humanoids get the same 2.5 m/s shove at 12 seconds. The original Gate 1 policy fell in 137 of 256 test episodes. The push-fine-tuned policy fell in 46 of 256. The four episodes shown were picked before the results were known.</p>
+      <p>Eight simulated humanoids get the same 2.5 m/s shove at 12 seconds. The original policy fell in 137 of 256 test episodes and the push-fine-tuned policy fell in 46, and the four episodes shown were picked before the results were known.</p>
       <figure class="film">
         <div class="film-frame">
           <video
@@ -134,18 +134,18 @@
             preload="none"
             poster="../../media/pow/krithin-push-test.jpg"
             controls
-            aria-label="Simulation. Trained. Original policy 137 falls, push-fine-tuned policy 46 falls, in 256 test episodes.">
+            aria-label="Simulation · trained. Eight simulated humanoids get the same 2.5 m/s shove at 12 seconds.">
             <source src="../../media/pow/krithin-push-test.mp4" type="video/mp4">
-            Simulation. Trained. Original policy 137 falls, push-fine-tuned policy 46 falls, in 256 test episodes.
+            Simulation · trained. Eight simulated humanoids get the same 2.5 m/s shove at 12 seconds.
           </video>
           <p class="film-badge" aria-hidden="true">Simulation</p>
           <button class="video-toggle" type="button"><span data-label>Play</span></button>
         </div>
         <h2>Push</h2>
-        <p class="credit">Krithin. Eight simulated humanoids get the same 2.5 m/s shove at 12 seconds. The original Gate 1 policy fell in 137 of 256 test episodes. The push-fine-tuned policy fell in 46 of 256. The four episodes shown were picked before the results were known.</p>
+        <p class="credit">Simulation · trained<br>Credit: Krithin</p>
       </figure>
       <h2>Obstacle route</h2>
-      <p>This clip is Krithin&#x27;s. It is a simulation. The walking is learned, on a planned route: trained. The grey obstacle is drawn. It is not in the physics.</p>
+      <p>Learned walking on a planned route. The grey obstacle is drawn and is not in the physics.</p>
       <figure class="film">
         <div class="film-frame">
           <video
@@ -155,19 +155,18 @@
             preload="none"
             poster="../../media/pow/krithin-obstacle-route.jpg"
             controls
-            aria-label="Simulation. Trained. Learned walking with a planned route. The grey obstacle is drawn and is not in the physics.">
+            aria-label="Simulation · trained. The grey obstacle is drawn and is not in the physics.">
             <source src="../../media/pow/krithin-obstacle-route.mp4" type="video/mp4">
-            Simulation. Trained. Learned walking with a planned route. The grey obstacle is drawn and is not in the physics.
+            Simulation · trained. The grey obstacle is drawn and is not in the physics.
           </video>
           <p class="film-badge" aria-hidden="true">Simulation</p>
           <button class="video-toggle" type="button"><span data-label>Play</span></button>
         </div>
         <h2>Obstacle route</h2>
-        <p class="credit">Krithin. Learned walking with a planned route. The grey obstacle is drawn. It is not in the physics.</p>
+        <p class="credit">Simulation · trained<br>Credit: Krithin</p>
       </figure>
       <div class="sources">
-        <p>Numbers on this page were copied from the test results, not rounded beyond the figures stated.</p>
-        <p>Fall counts are the ones given with Krithin&#x27;s push test: 137 of 256 for the original Gate 1 policy and 46 of 256 for the push-fine-tuned policy. The four episodes in that clip were picked before the results were known. The other notes are the ones given with the clips.</p>
+        <p>Fall counts are 137 of 256 for the original policy and 46 of 256 for the push-fine-tuned policy.</p>
       </div>
     </article>
   </main>

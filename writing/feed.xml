@@ -6,12 +6,12 @@
     <description>Notes from Coastal Agentics in Savannah, Georgia.</description>
     <language>en-us</language>
     <item>
-      <title>Proof of Work #2: The route replanned. The shove still dropped robots.</title>
+      <title>Proof of Work #2: Humanoids that replan, carry and take a shove</title>
       <link>https://coastal-agentics.github.io/writing/proof-of-work/2-the-route-replanned.html</link>
       <guid>https://coastal-agentics.github.io/writing/proof-of-work/2-the-route-replanned.html</guid>
       <pubDate>Sun, 13 Dec 2026 18:00:00 -0500</pubDate>
       <author>Coastal Agentics</author>
-      <description>Pierce and Krithin ran Unitree G1 clips in simulation. A planned route replans when an obstacle appears. A scripted arm and hand pick and place on a fixed base. Learned legs carry a tote to a cart while scripted arms hold on, and that walk is shown at twice speed. Eight simulated humanoids take the same shove. Every clip on this page is a simulation.</description>
+      <description>These are simulation clips of a Unitree G1 that replans, carries, and takes a shove. Pierce filmed the reroute, the pick-and-place, and the carry. Krithin ran the shove and the drawn-obstacle route. Every clip on this page is a simulation.</description>
     </item>
     <item>
       <title>Proof of Work #1: The walks held. The table work did not.</title>

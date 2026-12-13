@@ -90,7 +90,7 @@ def film(clip: dict) -> str:
           <button class="video-toggle" type="button"><span data-label>Play</span></button>
         </div>
         <h2>{e(title)}</h2>
-        <p class="credit">{e(credit)}</p>
+        <p class="credit">{"<br>".join(e(line) for line in credit.splitlines() if line.strip())}</p>
       </figure>'''
 
 
@@ -230,7 +230,8 @@ def render_post(entry: dict) -> str:
             parts.append(film(clips[cid]))
     if entry.get("sources"):
         parts.append('      <div class="sources">')
-        parts.append("        <p>Numbers on this page were copied from the test results, not rounded beyond the figures stated.</p>")
+        if entry.get("sources_intro", True):
+            parts.append("        <p>Numbers on this page were copied from the test results, not rounded beyond the figures stated.</p>")
         for src in entry["sources"]:
             label = src.get("label") or src.get("note") or src.get("path") or ""
             parts.append(f'        <p>{e(label)}</p>')
