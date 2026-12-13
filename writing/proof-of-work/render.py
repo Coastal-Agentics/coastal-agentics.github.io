@@ -70,6 +70,9 @@ def film(clip: dict) -> str:
     label = clip["label"]
     title = clip["title"]
     credit = clip.get("credit") or ""
+    webm = ""
+    if (HERE / f"{src}.webm").is_file():
+        webm = f'\n            <source src="{e(src)}.webm" type="video/webm">'
     return f'''      <figure class="film">
         <div class="film-frame">
           <video
@@ -79,8 +82,7 @@ def film(clip: dict) -> str:
             preload="none"
             poster="{e(src)}.jpg"
             controls
-            aria-label="{e(label)}">
-            <source src="{e(src)}.webm" type="video/webm">
+            aria-label="{e(label)}">{webm}
             <source src="{e(src)}.mp4" type="video/mp4">
             {e(label)}
           </video>

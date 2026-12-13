@@ -1,0 +1,81 @@
+number: 2
+slug: the-route-replanned
+title: "The route replanned. The shove still dropped robots."
+date: 2026-12-13
+author: Coastal Agentics
+still: ../../media/pow/g1-reroute.jpg
+robot_or_system:
+  - Unitree G1
+mode: simulation
+control:
+  - trained
+  - scripted
+worked: |
+  On the reroute clip, an obstacle appears mid-walk and the robot replans. In the push test, the push-fine-tuned policy fell in 46 of 256 test episodes. The original Gate 1 policy fell in 137 of 256.
+failed: |
+  The original Gate 1 policy fell in 137 of 256 test episodes. The push-fine-tuned policy still fell in 46 of 256.
+next: |
+  Put walking and hands together on one robot.
+lede: |
+  Pierce and Krithin ran Unitree G1 clips in simulation. A planned route replans when an obstacle appears. A scripted arm and hand pick and place on a fixed base. Learned legs carry a tote to a cart while scripted arms hold on, and that walk is shown at twice speed. Eight simulated humanoids take the same shove. Every clip on this page is a simulation.
+sections:
+  - heading: Reroute
+    body: |
+      This clip is from Pierce's Humanoid Showcase capture. It is a simulation. The walking is learned, on a planned route: trained. An obstacle appears mid-walk and the robot replans.       The ring is visual only.
+  - heading: Pick-and-place
+    body: |
+      This clip is from Pierce's Humanoid Showcase capture. It is a simulation. The arm and hand are scripted. The base is fixed.
+    clips:
+      - g1-pick
+  - heading: Carry
+    body: |
+      This clip is from Pierce's Humanoid Showcase capture. It is a simulation. The legs are learned, so this part is trained, and the arms are scripted. The robot walks while carrying a tote to a cart. The walk phase is shown at 2x speed.
+    clips:
+      - g1-carry
+  - heading: Push
+    body: |
+      This clip is Krithin's. It is a simulation. The policies are trained. Eight simulated humanoids get the same 2.5 m/s shove at 12 seconds. The original Gate 1 policy fell in 137 of 256 test episodes. The push-fine-tuned policy fell in 46 of 256. The four episodes shown were picked before the results were known.
+    clips:
+      - krithin-push
+  - heading: Obstacle route
+    body: |
+      This clip is Krithin's. It is a simulation. The walking is learned, on a planned route: trained. The grey obstacle is drawn. It is not in the physics.
+    clips:
+      - krithin-route
+clips:
+  - id: g1-reroute
+    title: Reroute
+    src: ../../media/pow/g1-reroute
+    kind: trained
+    label: "Simulation. Trained. Learned walking with a planned route."
+    credit: "Pierce. An obstacle appears mid-walk and the robot replans. The ring is visual only."
+    hero: true
+  - id: g1-pick
+    title: Pick-and-place
+    src: ../../media/pow/g1-pick
+    kind: scripted
+    label: "Simulation. Scripted arm and hand. Fixed base."
+    credit: "Pierce. Scripted arm and hand. The base is fixed."
+  - id: g1-carry
+    title: Carry
+    src: ../../media/pow/g1-carry
+    kind: mixed
+    label: "Simulation. Trained legs. Scripted arms. The walk phase is shown at 2x speed."
+    credit: "Pierce. Learned legs and scripted arms. Walking while carrying a tote to a cart. The walk phase is shown at 2x speed."
+  - id: krithin-push
+    title: Push
+    src: ../../media/pow/krithin-push-test
+    kind: trained
+    label: "Simulation. Trained. Original policy 137 falls, push-fine-tuned policy 46 falls, in 256 test episodes."
+    credit: "Krithin. Eight simulated humanoids get the same 2.5 m/s shove at 12 seconds. The original Gate 1 policy fell in 137 of 256 test episodes. The push-fine-tuned policy fell in 46 of 256. The four episodes shown were picked before the results were known."
+  - id: krithin-route
+    title: Obstacle route
+    src: ../../media/pow/krithin-obstacle-route
+    kind: trained
+    label: "Simulation. Trained. Learned walking with a planned route. The grey obstacle is drawn and is not in the physics."
+    credit: "Krithin. Learned walking with a planned route. The grey obstacle is drawn. It is not in the physics."
+sources:
+  - path: clips supplied 13 December 2026
+    label: "Fall counts are the ones given with Krithin's push test: 137 of 256 for the original Gate 1 policy and 46 of 256 for the push-fine-tuned policy. The four episodes in that clip were picked before the results were known. The other notes are the ones given with the clips."
+    note: "No separate results file was attached. Counts and labels are the ones stated with the clips."
+draft: false

@@ -17,6 +17,9 @@ PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" f
 def pow_entry(p):
     return f"{p}writing/proof-of-work/1-the-walks-held.html"
 
+def pow_entry2(p):
+    return f"{p}writing/proof-of-work/2-the-route-replanned.html"
+
 def pow_rss(p):
     return f"{p}writing/proof-of-work/feed.xml"
 
@@ -85,8 +88,8 @@ def footer(p):
 <div class="ftr-bottom"><span>Savannah, Georgia · Founded October 1, 2026</span><span>Every clip is labeled: trained, pretrained, scripted or concept.</span></div>
 </div></footer>
 <dialog class="reel" aria-label="Demo reel with sound"><button class="close" type="button">Close</button>
-<video controls playsinline preload="none" data-src="{p}media/reel/coastal-reel.mp4" poster="{p}media/reel/coastal-reel-poster.jpg" aria-label="Demo reel, 58 seconds, with music. Simulation and concept animation, each shot labeled on screen."></video>
-<p>Demo reel · 58 s · every shot labeled on screen (simulation: trained, pretrained or scripted; or concept animation). Music: Cloud Mechanics by QubeSounds (Pixabay).</p></dialog>
+<video controls playsinline preload="none" data-src="{p}media/reel/reel-v7-720p.mp4" poster="{p}media/reel/reel-v7-poster.jpg" aria-label="Demo reel, 81 seconds, with music. Simulation and concept animation, each shot labeled on screen."></video>
+<p>Demo reel · 81 s · every shot labeled on screen (simulation: trained, pretrained or scripted; or concept animation). Music: Cloud Mechanics by QubeSounds (Pixabay).</p></dialog>
 </body></html>'''
 
 def closer(p):
@@ -201,7 +204,7 @@ def home():
    <div class="ctas"><a class="btn" href="videos/#reel" data-reel>{PLAY} Watch the reel</a><a class="btn btn-ghost" href="proof-of-work/">Read Proof of Work</a></div></div>
  </div></div>
  <div class="wrap hero-stage"><div class="hero-stick">
-  {film(p,"media/hero-loop","media/hero-poster.jpg","Simulation","hero loop","Muted loop from the demo reel: a warehouse route preview, then trained waypoint navigation. Simulation, labeled on screen.",phone="media/hero-loop-phone.mp4",eager=True,cls="hero-film")}
+  {film(p,"media/reel/reel-v7-hero-720p","media/reel/reel-v7-poster.jpg","Simulation","hero loop","Muted loop from the demo reel: a warehouse route preview, then trained waypoint navigation. Simulation, labeled on screen.",phone="media/reel/reel-v7-hero-720p.mp4",eager=True,cls="hero-film")}
   <div class="hero-meta"><span>From the demo reel · simulation, labeled on every shot</span><a class="tlink" href="videos/#reel" data-reel>Watch with sound <span>→</span></a></div>
  </div></div>
 </section>
@@ -219,7 +222,7 @@ def home():
  </div>
  <div class="chapters"><div class="ch-steps">{stepshtml}</div>
   <div class="ch-stage"><div class="ch-stack">{stage}</div><div class="ch-progress" aria-hidden="true">{bars}</div></div></div>
- <div class="pow-cta"><a class="btn" href="{pow_entry(p)}">Read #1</a><a class="btn btn-ghost" href="proof-of-work/">All entries</a><a class="btn btn-ghost" href="{pow_rss(p)}">Follow by RSS</a></div>
+ <div class="pow-cta"><a class="btn" href="{pow_entry(p)}">Read #1</a><a class="btn" href="{pow_entry2(p)}">Read #2</a><a class="btn btn-ghost" href="proof-of-work/">All entries</a><a class="btn btn-ghost" href="{pow_rss(p)}">Follow by RSS</a></div>
 </div></section>
 <section class="sec" id="work"><div class="wrap">
  <p class="kicker rv"><span class="n">03</span> Selected work</p>
@@ -278,12 +281,13 @@ def pow_index():
 <div class="follow"><span><b>Follow the series.</b> <span class="muted">New entries go to the feed first.</span></span><div class="ctas"><a class="btn" href="{pow_rss(p)}">RSS feed</a><span class="todo">Email updates · Nye to decide</span></div></div>
 </div></section>
 <section style="padding-bottom:4rem"><div class="wrap" style="display:grid;gap:1.25rem">
+<a class="entry-card rv" href="{pow_entry2(p)}"><div class="shot"><img src="{p}media/pow/g1-reroute.jpg" alt="" loading="lazy"><span class="badge">Simulation</span></div>
+<div class="case-copy"><p class="meta"><span>#2</span><span>13 December 2026</span><span>Simulation</span></p><h3 style="font-size:clamp(1.6rem,3vw,2.4rem)">The route replanned. The shove still dropped robots.</h3><p>A planned route replans when an obstacle appears. A shove at 2.5 m/s: 137 falls versus 46, in 256 episodes. Every clip is a simulation.</p><span class="tlink">Read #2 <span>→</span></span></div></a>
 <a class="entry-card rv" href="{pow_entry(p)}"><div class="shot"><img src="{p}media/pow/1-the-walks-held.jpg" alt="" loading="lazy"><span class="badge">Simulation</span></div>
 <div class="case-copy"><p class="meta"><span>#1</span><span>26 November 2026</span><span>MuJoCo</span></p><h3 style="font-size:clamp(1.6rem,3vw,2.4rem)">The walks held. The table work did not.</h3><p>Pretrained walking policies stayed up and recovered from a shove. A scripted gripper stacked 7 of 10 towers. A scripted G1 at a table stacked none of 8.</p><span class="tlink">Read #1 <span>→</span></span></div></a>
 <div class="results rv" style="margin:1.5rem 0"><div><b data-count="20">20</b><span>walking trials</span><em>0 falls · pretrained</em></div><div><b>7/10</b><span>full towers</span><em>scripted gripper</em></div><div><b>15/15</b><span>cube kept in palm</span><em>pretrained hand</em></div><div><b>0/8</b><span>table stacks</span><em>scripted arm</em></div></div>
 <a class="entry-card rv" href="humanoid-showcase-plan/"><div class="shot"><img src="humanoid-showcase-plan/architecture.png" alt="" loading="lazy" style="object-fit:contain;background:#fff"><span class="badge">Plan</span></div>
 <div class="case-copy"><p class="meta"><span>Plan</span><span>Pierce Rudman</span><span>Not started</span></p><h3 style="font-size:clamp(1.6rem,3vw,2.4rem)">Humanoid decision showcase</h3><p>A plan for a simulated Unitree G1 humanoid that walks, picks up and places blocks, and makes a checkable decision when an obstacle appears. The work has not started.</p><span class="tlink">Read the plan <span>→</span></span></div></a>
-<div class="entry-card soon"><div class="shot"></div><div class="case-copy"><p class="meta"><span>#2</span><span>Next entry</span></p><h3>Collision-aware arm planning, then a training plan.</h3><p>Coming next in the series.</p></div></div>
 </div></section>
 {closer(p)}</main>{footer(p)}'''
 
@@ -298,8 +302,8 @@ def videos():
 <p class="lede">Every clip is a simulation or a concept animation, labeled on screen. Credits name the model and whether the motion is trained, pretrained or scripted.</p>
 <nav class="chips" aria-label="Jump to a clip">{chips}</nav></div></section>
 <section id="reel" class="wrap" style="padding-bottom:3rem">
-<div class="film" style="aspect-ratio:16/9"><video controls playsinline preload="none" poster="{p}media/reel/coastal-reel-poster.jpg" aria-label="Demo reel, 58 seconds, with music. Every shot labeled."><source src="{p}media/reel/coastal-reel.mp4" type="video/mp4"></video></div>
-<div class="clip"><h3>Demo reel</h3><p>58 seconds, with sound. Trained waypoint navigation in a warehouse, pretrained walking and recovery, scripted grasping and stacking, an in-hand policy, and the TBD concept robot. Music: Cloud Mechanics by QubeSounds (Pixabay).</p></div>
+<div class="film" style="aspect-ratio:16/9"><video controls playsinline preload="none" poster="{p}media/reel/reel-v7-poster.jpg" aria-label="Demo reel, 81 seconds, with music. Every shot labeled."><source src="{p}media/reel/reel-v7-720p.mp4" type="video/mp4"></video></div>
+<div class="clip"><h3>Demo reel</h3><p>81 seconds, with sound. Trained waypoint navigation in a warehouse, pretrained walking and recovery, scripted grasping and stacking, an in-hand policy, and the TBD concept robot. Music: Cloud Mechanics by QubeSounds (Pixabay).</p></div>
 </section>
 <section class="wrap grid2" style="padding-bottom:4rem">{grid}</section>
 <div class="wrap"><p class="note">These clips are not evidence of work in the field. A table-work clip and a successful Unitree-hand grasp are not in this set yet.</p></div>

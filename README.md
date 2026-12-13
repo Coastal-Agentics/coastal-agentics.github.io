@@ -45,7 +45,8 @@ No file is over 50 MB. Clips that were already here are used in place instead of
 
 | Already in the repo | Used for |
 | --- | --- |
-| `media/reel/coastal-reel.mp4` and its poster | Reel with sound |
+| `media/reel/reel-v7-720p.mp4` and `reel-v7-poster.jpg` | Reel with sound (81 s) |
+| `media/reel/reel-v7-hero-720p.mp4` and `.webm` | Homepage hero, silent loop |
 | `media/tbd-stair-hop.mp4` and its poster | TBD case study |
 | `media/sim/*.mp4`, `.webm`, posters | Videos page |
 | `media/pow/1-the-walks-held.jpg` | Proof of Work card |
