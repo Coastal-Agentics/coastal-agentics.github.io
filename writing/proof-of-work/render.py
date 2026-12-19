@@ -60,9 +60,33 @@ def e(text: object) -> str:
     return html.escape(str(text), quote=True)
 
 
+LINK = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
+
+
+def inline(text: object) -> str:
+    """Escape text, then turn [label](href) into a link. Relative hrefs only."""
+    raw = str(text)
+    parts: list[str] = []
+    last = 0
+    for match in LINK.finditer(raw):
+        parts.append(e(raw[last:match.start()]))
+        label, href = match.group(1), match.group(2).strip()
+        if re.match(r"^(https://|/|\.\./|[A-Za-z0-9._~-])", href) and " " not in href:
+            parts.append(f'<a href="{e(href)}">{e(label)}</a>')
+        else:
+            parts.append(e(match.group(0)))
+        last = match.end()
+    parts.append(e(raw[last:]))
+    return "".join(parts)
+
+
+def plain(text: object) -> str:
+    return LINK.sub(r"\1", str(text or ""))
+
+
 def paras(text: str) -> str:
     blocks = [p.strip() for p in re.split(r"\n\s*\n", text or "") if p.strip()]
-    return "\n".join(f"      <p>{e(p).replace(chr(10), ' ')}</p>" for p in blocks)
+    return "\n".join(f"      <p>{inline(p.replace(chr(10), ' '))}</p>" for p in blocks)
 
 
 def film(clip: dict) -> str:
@@ -203,19 +227,19 @@ def render_post(entry: dict) -> str:
     parts += [
         f'      <p class="post-meta">Proof of Work #{entry["number"]} · {display_date(entry["_date"])} · {e(entry.get("author") or "Coastal Agentics")} · {e(mode)} · {e(control)}</p>',
         f"      <h1>{e(title)}</h1>",
-        f'      <p class="lede">{e(" ".join((entry.get("lede") or "").split()))}</p>',
+        f'      <p class="lede">{inline(" ".join((entry.get("lede") or "").split()))}</p>',
         '      <div class="facts">',
         "        <div>",
         "          <h2>What worked</h2>",
-        f"          <p>{e(' '.join((entry.get('worked') or '').split()))}</p>",
+        f"          <p>{inline(' '.join((entry.get('worked') or '').split()))}</p>",
         "        </div>",
         "        <div>",
         "          <h2>What failed</h2>",
-        f"          <p>{e(' '.join((entry.get('failed') or '').split()))}</p>",
+        f"          <p>{inline(' '.join((entry.get('failed') or '').split()))}</p>",
         "        </div>",
         "        <div>",
         "          <h2>Next step</h2>",
-        f"          <p>{e(' '.join((entry.get('next') or '').split()))}</p>",
+        f"          <p>{inline(' '.join((entry.get('next') or '').split()))}</p>",
         "        </div>",
         "      </div>",
     ]
@@ -234,7 +258,7 @@ def render_post(entry: dict) -> str:
             parts.append("        <p>Numbers on this page were copied from the test results, not rounded beyond the figures stated.</p>")
         for src in entry["sources"]:
             label = src.get("label") or src.get("note") or src.get("path") or ""
-            parts.append(f'        <p>{e(label)}</p>')
+            parts.append(f'        <p>{inline(label)}</p>')
         parts.append("      </div>")
     parts += [
         "    </article>",
@@ -248,7 +272,7 @@ def render_post(entry: dict) -> str:
 
 
 def teaser(entry: dict) -> str:
-    text = " ".join((entry.get("lede") or entry.get("worked") or "").split())
+    text = " ".join(plain(entry.get("lede") or entry.get("worked") or "").split())
     if not text:
         return entry["title"]
     # first sentence

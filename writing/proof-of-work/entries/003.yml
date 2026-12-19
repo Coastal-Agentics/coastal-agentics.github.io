@@ -1,0 +1,51 @@
+number: 3
+slug: introducing-ca-mark01
+title: "Introducing CA Mark01"
+date: 2026-12-19
+author: Coastal Agentics
+still: ../../media/pow/3-introducing-ca-mark01.jpg
+robot_or_system:
+  - CA Mark01
+mode: simulation
+control:
+  - scripted
+worked: |
+  The live browser simulator runs MuJoCo WASM and Three.js on the 0.97 kg hybrid model. Estimated figures: thrust-to-weight 2.31, about 2.1 minutes of hover on a 6S 850 mAh pack.
+failed: |
+  No physical CA Mark01 has been built. The current browser sim uses basic physics and scripted controls, not a learned stair-hop policy.
+next: |
+  Finish the ca-mark01 twin repo and Behavioral API, add an X-ray training-rig toggle to the playground, and train a baseline roll-and-hop policy.
+lede: |
+  CA Mark01 is Coastal Agentics' first versioned hybrid robot asset: a small rolling ground robot that folds and unfolds to hop obstacles like stairs, built to run in the browser and train policies in MuJoCo. It grew out of the TBD hybrid prototype. Everything shown here is simulation. No physical CA Mark01 has been built yet.
+sections:
+  - heading: The browser simulator
+    body: |
+      The live interactive simulator is at [/work/tbd-sim/](../../work/tbd-sim/). It runs MuJoCo in WebAssembly with Three.js, on the 0.97 kg hybrid model. The parameters are estimates, not measurements: mass 0.97 kg, thrust-to-weight 2.31, and about 2.1 minutes of hover on a 6S 850 mAh pack. The live page still uses the working name TBD.
+
+      You can drive, unfold, fly, and run a stair-hop demo. That hop is scripted. It is not a learned policy. Everything in that simulator is simulation.
+    clips: []
+  - heading: Two twins, one params file
+    body: |
+      Next to saltmarsh we are building a two-twin layout for CA Mark01. One twin is a stripped-down MuJoCo training rig, kept small so simulation stays fast. The other is a hardware and visual twin: shell, board mounts, bill of materials, and wiring. Both read one params.json, so a change lands in both places. The training rig does not spend physics cycles on wires or microcontrollers.
+
+      That twin repo is not finished.
+    clips: []
+  - heading: Behavioral API v0.1
+    body: |
+      The planned Behavioral API v0.1 is four calls: observe, act, eval, and record. Every dataset records who made it. Code is meant to ship under MIT OR Apache-2.0. The Coastal Agentics brand stays reserved.
+
+      The API is planned. It is not shipped.
+    clips: []
+  - heading: What is not done
+    body: |
+      No physical CA Mark01 has been built. Everything shown is simulation. The current browser sim uses basic physics and scripted controls rather than a learned stair-hop policy.
+
+      Next: finish the ca-mark01 twin repo and Behavioral API, upgrade the browser playground with an X-ray training-rig toggle, and train a baseline roll-and-hop policy.
+    clips: []
+clips: []
+sources_intro: false
+sources:
+  - path: work/tbd-sim/controller.js
+    label: "Mass, thrust-to-weight, and hover time come from the estimated parameters in the browser simulator. They are not measured on hardware. Mass is 0.970 kg. Four rotors at 5.50 N give thrust-to-weight 2.31. The estimated hover model on an 18.9 Wh pack, 80 percent usable, is about 2.1 minutes. A 6S 850 mAh pack is about 18.9 Wh."
+    note: "controller.js P.mass 0.970, t_max 5.50, pack_wh 18.9, usable 0.80; hoverMinutes() about 2.12."
+draft: false
