@@ -6,6 +6,14 @@
     <description>Notes from Coastal Agentics in Savannah, Georgia.</description>
     <language>en-us</language>
     <item>
+      <title>Proof of Work #3: Introducing CA Mark01</title>
+      <link>https://coastal-agentics.github.io/writing/proof-of-work/3-introducing-ca-mark01.html</link>
+      <guid>https://coastal-agentics.github.io/writing/proof-of-work/3-introducing-ca-mark01.html</guid>
+      <pubDate>Sat, 19 Dec 2026 18:00:00 -0500</pubDate>
+      <author>Coastal Agentics</author>
+      <description>CA Mark01 is Coastal Agentics&#x27; first versioned hybrid robot asset: a small rolling ground robot that folds and unfolds to hop obstacles like stairs, built to run in the browser and train policies in MuJoCo. It grew out of the TBD hybrid prototype. Everything shown here is simulation. No physical CA Mark01 has been built yet.</description>
+    </item>
+    <item>
       <title>Proof of Work #2: Humanoids that replan, carry and take a shove</title>
       <link>https://coastal-agentics.github.io/writing/proof-of-work/2-the-route-replanned.html</link>
       <guid>https://coastal-agentics.github.io/writing/proof-of-work/2-the-route-replanned.html</guid>

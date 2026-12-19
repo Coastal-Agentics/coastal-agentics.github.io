@@ -20,6 +20,9 @@ def pow_entry(p):
 def pow_entry2(p):
     return f"{p}writing/proof-of-work/2-the-route-replanned.html"
 
+def pow_entry3(p):
+    return f"{p}writing/proof-of-work/3-introducing-ca-mark01.html"
+
 def pow_rss(p):
     return f"{p}writing/proof-of-work/feed.xml"
 
@@ -222,7 +225,7 @@ def home():
  </div>
  <div class="chapters"><div class="ch-steps">{stepshtml}</div>
   <div class="ch-stage"><div class="ch-stack">{stage}</div><div class="ch-progress" aria-hidden="true">{bars}</div></div></div>
- <div class="pow-cta"><a class="btn" href="{pow_entry(p)}">Read #1</a><a class="btn" href="{pow_entry2(p)}">Read #2</a><a class="btn btn-ghost" href="proof-of-work/">All entries</a><a class="btn btn-ghost" href="{pow_rss(p)}">Follow by RSS</a></div>
+ <div class="pow-cta"><a class="btn" href="{pow_entry(p)}">Read #1</a><a class="btn" href="{pow_entry2(p)}">Read #2</a><a class="btn" href="{pow_entry3(p)}">Read #3</a><a class="btn btn-ghost" href="proof-of-work/">All entries</a><a class="btn btn-ghost" href="{pow_rss(p)}">Follow by RSS</a></div>
 </div></section>
 <section class="sec" id="work"><div class="wrap">
  <p class="kicker rv"><span class="n">03</span> Selected work</p>
@@ -281,6 +284,8 @@ def pow_index():
 <div class="follow"><span><b>Follow the series.</b> <span class="muted">New entries go to the feed first.</span></span><div class="ctas"><a class="btn" href="{pow_rss(p)}">RSS feed</a><span class="todo">Email updates · Nye to decide</span></div></div>
 </div></section>
 <section style="padding-bottom:4rem"><div class="wrap" style="display:grid;gap:1.25rem">
+<a class="entry-card rv" href="{pow_entry3(p)}"><div class="shot"><img src="{p}media/pow/3-introducing-ca-mark01.jpg" alt="" loading="lazy"><span class="badge">Simulation</span></div>
+<div class="case-copy"><p class="meta"><span>#3</span><span>19 December 2026</span><span>Simulation</span></p><h3 style="font-size:clamp(1.6rem,3vw,2.4rem)">Introducing CA Mark01.</h3><p>Our first versioned hybrid robot asset: a small rolling robot that folds and unfolds to hop obstacles like stairs. The browser simulator is live. No physical CA Mark01 has been built yet.</p><span class="tlink">Read #3 <span>→</span></span></div></a>
 <a class="entry-card rv" href="{pow_entry2(p)}"><div class="shot"><img src="{p}media/pow/g1-reroute.jpg" alt="" loading="lazy"><span class="badge">Simulation</span></div>
 <div class="case-copy"><p class="meta"><span>#2</span><span>13 December 2026</span><span>Simulation</span></p><h3 style="font-size:clamp(1.6rem,3vw,2.4rem)">Humanoids that replan, carry and take a shove.</h3><p>The G1 replans around an obstacle that appears mid-walk. Fine-tuning for pushes cut falls from 137 to 46 of 256 test episodes.</p><span class="tlink">Read #2 <span>→</span></span></div></a>
 <a class="entry-card rv" href="{pow_entry(p)}"><div class="shot"><img src="{p}media/pow/1-the-walks-held.jpg" alt="" loading="lazy"><span class="badge">Simulation</span></div>
