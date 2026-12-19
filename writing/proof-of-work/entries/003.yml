@@ -16,7 +16,7 @@ failed: |
 next: |
   Finish the ca-mark01 twin repo and Behavioral API, add an X-ray training-rig toggle to the playground, and train a baseline roll-and-hop policy.
 lede: |
-  CA Mark01 is Coastal Agentics' first versioned hybrid robot asset: a small rolling ground robot that folds and unfolds to hop obstacles like stairs, built to run in the browser and train policies in MuJoCo. It grew out of the TBD hybrid prototype. Everything shown here is simulation. No physical CA Mark01 has been built yet.
+  CA Mark01 is Coastal Agentics' first versioned hybrid robot asset: a small rolling ground robot that folds and unfolds to hop obstacles like stairs, built to run in the browser and train policies in MuJoCo. It grew out of the TBD hybrid prototype. The pictures on this page are concept renders and a live simulator screenshot. No physical CA Mark01 has been built yet.
 sections:
   - heading: The browser simulator
     body: |
@@ -24,6 +24,8 @@ sections:
 
       You can drive, unfold, fly, and run a stair-hop demo. That hop is scripted. It is not a learned policy. Everything in that simulator is simulation.
     clips: []
+    figures:
+      - sim-hover
   - heading: Two twins, one params file
     body: |
       Next to saltmarsh we are building a two-twin layout for CA Mark01. One twin is a stripped-down MuJoCo training rig, kept small so simulation stays fast. The other is a hardware and visual twin: shell, board mounts, bill of materials, and wiring. Both read one params.json, so a change lands in both places. The training rig does not spend physics cycles on wires or microcontrollers.
@@ -38,11 +40,32 @@ sections:
     clips: []
   - heading: What is not done
     body: |
-      No physical CA Mark01 has been built. Everything shown is simulation. The current browser sim uses basic physics and scripted controls rather than a learned stair-hop policy.
+      No physical CA Mark01 has been built. The concept renders are not hardware. The current browser sim uses basic physics and scripted controls rather than a learned stair-hop policy.
 
       Next: finish the ca-mark01 twin repo and Behavioral API, upgrade the browser playground with an X-ray training-rig toggle, and train a baseline roll-and-hop policy.
     clips: []
 clips: []
+figures:
+  - id: hero-roll
+    src: ../../media/pow/3-ca-mark01-hero-roll.jpg
+    alt: "Concept render of CA Mark01 rolling with its four rotor ducts folded."
+    caption: "CA Mark01 rolling with its four rotor ducts folded. Concept render, not physical hardware."
+    width: 1280
+    height: 720
+    hero: true
+  - id: fold-closeup
+    src: ../../media/pow/3-ca-mark01-fold-closeup.jpg
+    alt: "Concept render of CA Mark01 unfolding its four ducted rotors from ground mode to flight mode."
+    caption: "Unfolding the four ducted rotors from ground mode to flight mode. Concept render."
+    width: 1280
+    height: 720
+    hero: true
+  - id: sim-hover
+    src: ../../media/pow/3-ca-mark01-sim-hover.jpg
+    alt: "Live MuJoCo WebAssembly browser simulator hovering over stairs. Simulation, scripted, estimated parameters."
+    caption: "Live MuJoCo WebAssembly browser simulator hovering over stairs. Simulation · scripted, estimated parameters."
+    width: 1440
+    height: 860
 sources_intro: false
 sources:
   - path: work/tbd-sim/controller.js

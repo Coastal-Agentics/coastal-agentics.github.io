@@ -51,6 +51,7 @@ No file is over 50 MB. Clips that were already here are used in place instead of
 | `media/sim/*.mp4`, `.webm`, posters | Videos page |
 | `media/pow/1-the-walks-held.jpg` | Proof of Work card |
 | `media/pow/3-introducing-ca-mark01.jpg` | Proof of Work #3 card |
+| `media/pow/3-ca-mark01-hero-roll.jpg`, `3-ca-mark01-fold-closeup.jpg`, `3-ca-mark01-sim-hover.jpg` | Proof of Work #3 stills |
 
 New cuts added for the redesign: `media/hero-loop.mp4`, `media/hero-loop.webm`, `media/hero-loop-phone.mp4`, `media/hero-poster.jpg`, trimmed `media/sim/*-loop.*` loops, `media/work/waypoint.mp4`, and `media/work/spot.mp4`.
 
