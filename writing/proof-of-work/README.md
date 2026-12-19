@@ -11,7 +11,7 @@ These pages are first staged on GitHub Pages (`coastal-agentics.github.io`). The
 1. Copy `template.yml` to `entries/NNN.yml`, where NNN is the next number, zero-padded to three digits (`002.yml`, `003.yml`, …).
 2. Fill every field. `number` is the public number in the title. `date` is the America/New_York date of the write-up. `mode` is `simulation` or `real`. `control` is one or more of `pretrained`, `scripted`, or `trained`.
 3. Put only recorded results in `worked`, `failed`, the `lede`, and each section `body`. Copy figures from the week's results files. Do not invent speeds, counts, or causes. If a cause is not in the results, say so.
-4. Add branded clips under `clips`, and cite their ids from the sections that need them. Label every clip as a simulation or as real, and say whether the motion is pretrained, scripted, or trained here.
+4. Add branded clips under `clips`, and cite their ids from the sections that need them. Label every clip as a simulation or as real, and say whether the motion is pretrained, scripted, or trained here. Still pictures go under `figures`, with an honest caption. Set `hero: true` to place a still after the facts, or cite its id from a section.
 5. From this directory, run:
 
    ```sh

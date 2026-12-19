@@ -33,6 +33,16 @@ sections:
       Paragraphs, separated by a blank line.
     clips:                     # optional; ids must exist in `clips` below
       - clip-id
+    figures:                   # optional; ids must exist in `figures` below
+      - figure-id
+figures:                       # optional stills; hero: true places them after the facts
+  - id: figure-id
+    src: ../../media/pow/NNN-slug.jpg
+    alt: "What the picture shows."
+    caption: "Honest caption. Concept render, or Simulation · scripted."
+    width: 1280
+    height: 720
+    hero: true
 clips:
   - id: clip-id
     title: Short name

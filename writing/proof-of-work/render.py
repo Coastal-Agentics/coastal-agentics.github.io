@@ -202,11 +202,40 @@ def clip_map(entry: dict) -> dict[str, dict]:
     return {c["id"]: c for c in entry.get("clips") or []}
 
 
+def figure_map(entry: dict) -> dict[str, dict]:
+    return {f["id"]: f for f in entry.get("figures") or []}
+
+
+def still(fig: dict) -> str:
+    src = fig["src"]
+    path = HERE / src
+    if not path.is_file():
+        raise SystemExit(f"Figure {fig.get('id')!r} is missing file {src}.")
+    alt = fig.get("alt") or fig.get("caption") or ""
+    caption = fig.get("caption") or ""
+    attrs = []
+    if fig.get("width"):
+        attrs.append(f'width="{int(fig["width"])}"')
+    if fig.get("height"):
+        attrs.append(f'height="{int(fig["height"])}"')
+    loading = "eager" if fig.get("hero") else "lazy"
+    attrs.append(f'loading="{loading}"')
+    attrs.append('decoding="async"')
+    attr = (" " + " ".join(attrs)) if attrs else ""
+    cap = f"\n        <figcaption>{e(caption)}</figcaption>" if caption else ""
+    return (
+        f'      <figure class="still">\n'
+        f'        <img src="{e(src)}" alt="{e(alt)}"{attr}>{cap}\n'
+        f"      </figure>"
+    )
+
+
 def render_post(entry: dict) -> str:
     prefix = "../../"
     title = series_title(entry)
     desc = " ".join((entry.get("lede") or "").split())
     clips = clip_map(entry)
+    figures = figure_map(entry)
     hero = next((c for c in entry.get("clips") or [] if c.get("hero")), None)
     control = ", ".join(entry.get("control") or [])
     mode = entry["mode"].capitalize() if entry.get("mode") else "Simulation"
@@ -245,6 +274,9 @@ def render_post(entry: dict) -> str:
     ]
     if hero:
         parts.append(film(hero))
+    for fig in entry.get("figures") or []:
+        if fig.get("hero"):
+            parts.append(still(fig))
     for section in entry.get("sections") or []:
         parts.append(f'      <h2>{e(section["heading"])}</h2>')
         parts.append(paras(section.get("body") or ""))
@@ -252,6 +284,10 @@ def render_post(entry: dict) -> str:
             if cid not in clips:
                 raise SystemExit(f"Entry {entry['number']} section {section['heading']!r} cites unknown clip {cid!r}.")
             parts.append(film(clips[cid]))
+        for fid in section.get("figures") or []:
+            if fid not in figures:
+                raise SystemExit(f"Entry {entry['number']} section {section['heading']!r} cites unknown figure {fid!r}.")
+            parts.append(still(figures[fid]))
     if entry.get("sources"):
         parts.append('      <div class="sources">')
         if entry.get("sources_intro", True):

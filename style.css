@@ -571,8 +571,22 @@ h2 {
   margin: 2.25rem 0 0.85rem;
   line-height: 1.2;
 }
-.article .film, .article .sizzle { margin: 1.25rem 0 1.5rem; }
+.article .film, .article .sizzle, .article .still { margin: 1.25rem 0 1.5rem; }
 .article .caption, .article .credit { margin-top: 0.55rem; }
+.article .still { margin-inline: 0; }
+.article .still img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.article .still figcaption {
+  margin-top: 0.55rem;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
 .facts {
   display: grid;
   gap: 1.1rem;
