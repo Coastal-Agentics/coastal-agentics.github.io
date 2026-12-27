@@ -6,6 +6,14 @@
     <description>Notes from Coastal Agentics in Savannah, Georgia.</description>
     <language>en-us</language>
     <item>
+      <title>Proof of Work #4: The scripted pour held. The contact grasp did not.</title>
+      <link>https://coastal-agentics.github.io/writing/proof-of-work/4-the-scripted-pour-held.html</link>
+      <guid>https://coastal-agentics.github.io/writing/proof-of-work/4-the-scripted-pour-held.html</guid>
+      <pubDate>Fri, 25 Dec 2026 18:00:00 -0500</pubDate>
+      <author>Coastal Agentics</author>
+      <description>On 25 December 2026 we ran a Unitree G1 bartender scene in MuJoCo. The model is the G1 with hands from MuJoCo Menagerie. A scripted sequence reached, welded the bottle, poured, and set the bottle down. The serving glass filled to 0.72 with no spill. Every still and clip on this page is a simulation render. No learned policy was trained, and nothing was run on a real robot.</description>
+    </item>
+    <item>
       <title>Proof of Work #3: Introducing CA Mark01</title>
       <link>https://coastal-agentics.github.io/writing/proof-of-work/3-introducing-ca-mark01.html</link>
       <guid>https://coastal-agentics.github.io/writing/proof-of-work/3-introducing-ca-mark01.html</guid>

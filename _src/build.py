@@ -23,6 +23,9 @@ def pow_entry2(p):
 def pow_entry3(p):
     return f"{p}writing/proof-of-work/3-introducing-ca-mark01.html"
 
+def pow_entry4(p):
+    return f"{p}writing/proof-of-work/4-the-scripted-pour-held.html"
+
 def pow_rss(p):
     return f"{p}writing/proof-of-work/feed.xml"
 
@@ -225,7 +228,7 @@ def home():
  </div>
  <div class="chapters"><div class="ch-steps">{stepshtml}</div>
   <div class="ch-stage"><div class="ch-stack">{stage}</div><div class="ch-progress" aria-hidden="true">{bars}</div></div></div>
- <div class="pow-cta"><a class="btn" href="{pow_entry(p)}">Read #1</a><a class="btn" href="{pow_entry2(p)}">Read #2</a><a class="btn" href="{pow_entry3(p)}">Read #3</a><a class="btn btn-ghost" href="proof-of-work/">All entries</a><a class="btn btn-ghost" href="{pow_rss(p)}">Follow by RSS</a></div>
+ <div class="pow-cta"><a class="btn" href="{pow_entry(p)}">Read #1</a><a class="btn" href="{pow_entry2(p)}">Read #2</a><a class="btn" href="{pow_entry3(p)}">Read #3</a><a class="btn" href="{pow_entry4(p)}">Read #4</a><a class="btn btn-ghost" href="proof-of-work/">All entries</a><a class="btn btn-ghost" href="{pow_rss(p)}">Follow by RSS</a></div>
 </div></section>
 <section class="sec" id="work"><div class="wrap">
  <p class="kicker rv"><span class="n">03</span> Selected work</p>
@@ -284,6 +287,8 @@ def pow_index():
 <div class="follow"><span><b>Follow the series.</b> <span class="muted">New entries go to the feed first.</span></span><div class="ctas"><a class="btn" href="{pow_rss(p)}">RSS feed</a><span class="todo">Email updates · Nye to decide</span></div></div>
 </div></section>
 <section style="padding-bottom:4rem"><div class="wrap" style="display:grid;gap:1.25rem">
+<a class="entry-card rv" href="{pow_entry4(p)}"><div class="shot"><img src="{p}media/pow/4-g1-bartender.jpg" alt="" loading="lazy"><span class="badge">Simulation</span></div>
+<div class="case-copy"><p class="meta"><span>#4</span><span>25 December 2026</span><span>Simulation</span></p><h3 style="font-size:clamp(1.6rem,3vw,2.4rem)">The scripted pour held. The contact grasp did not.</h3><p>A scripted G1 poured into the serving glass and filled it to 0.72 with no spill. The hold was a grasp-assist weld. Contact-only grasps did not lift the bottle.</p><span class="tlink">Read #4 <span>→</span></span></div></a>
 <a class="entry-card rv" href="{pow_entry3(p)}"><div class="shot"><img src="{p}media/pow/3-introducing-ca-mark01.jpg" alt="" loading="lazy"><span class="badge">Concept</span></div>
 <div class="case-copy"><p class="meta"><span>#3</span><span>19 December 2026</span><span>Simulation</span></p><h3 style="font-size:clamp(1.6rem,3vw,2.4rem)">Introducing CA Mark01.</h3><p>Our first versioned hybrid robot asset: a small rolling robot that folds and unfolds to hop obstacles like stairs. The browser simulator is live. No physical CA Mark01 has been built yet.</p><span class="tlink">Read #3 <span>→</span></span></div></a>
 <a class="entry-card rv" href="{pow_entry2(p)}"><div class="shot"><img src="{p}media/pow/g1-reroute.jpg" alt="" loading="lazy"><span class="badge">Simulation</span></div>
