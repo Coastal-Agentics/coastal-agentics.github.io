@@ -31,9 +31,7 @@ sections:
     body: |
       The nominal run reached, welded, lifted, poured, and set the bottle down. Fill fraction was 0.72, spill was 0.000, the serving glass stayed upright, and the bottle was set down and released. Pour success and full success were both true. Pour success means fill fraction at least 0.45 and the serving glass upright.
 
-      The first clip is that nominal run, with the phase, fill, and spill on screen. The second clip is the earlier pour sequence of the same scripted motion.
-    clips:
-      - pour-sequence
+      The clip above is that scripted sequence.
     figures:
       - pour
       - done
@@ -58,19 +56,13 @@ sections:
       Next: a contact grasp that holds the bottle, then a pour that aims at the glass.
     clips: []
 clips:
-  - id: nominal
-    title: Nominal sequence
-    src: ../../media/pow/4-g1-bartender-nominal
-    kind: scripted
-    hero: true
-    label: "Simulation render. Scripted reach, weld-assist grasp, pour, and set-down. Liquid is a proxy. Not a learned policy."
-    credit: "Simulation · MuJoCo · Unitree G1 from MuJoCo Menagerie · scripted. Grasp-assist weld. Liquid proxy, not a fluid solver. Pelvis welded. Fill 0.72, spill 0.000."
   - id: pour-sequence
     title: Pour sequence
     src: ../../media/pow/4-g1-bartender-pour-sequence
     kind: scripted
-    label: "Simulation render. The same scripted pour sequence. Not a learned policy."
-    credit: "Simulation · MuJoCo · Unitree G1 from MuJoCo Menagerie · scripted. Same sequence as the nominal run."
+    hero: true
+    label: "Simulation render. Scripted reach, weld-assist grasp, pour, and set-down. Liquid is a proxy. Not a learned policy."
+    credit: "Simulation · MuJoCo · Unitree G1 from MuJoCo Menagerie · scripted. Grasp-assist weld. Liquid proxy, not a fluid solver. Pelvis welded. Fill 0.72, spill 0.000."
 figures:
   - id: ready
     src: ../../media/pow/4-g1-bartender-ready.jpg
