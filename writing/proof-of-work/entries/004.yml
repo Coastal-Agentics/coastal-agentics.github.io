@@ -1,0 +1,113 @@
+number: 4
+slug: the-scripted-pour-held
+title: "The scripted pour held. The contact grasp did not."
+date: 2026-12-25
+author: Coastal Agentics
+still: ../../media/pow/4-g1-bartender.jpg
+robot_or_system:
+  - Unitree G1
+mode: simulation
+control:
+  - scripted
+worked: |
+  A scripted Unitree G1 reached for the amber bottle, held it with a grasp-assist weld, poured, and set the bottle down. The serving glass filled to 0.72 with no spill.
+failed: |
+  Contact-only grasps did not hold the bottle. A short pour underfilled. A long pour overfilled and spilled, and the pour-success flag ignored the spill. Moving the serving glass a few centimeters caused misses or tips. Releasing the bottle over the glass dropped it. A green bottle at the same station poured, then knocked over a neighboring pint glass on the return.
+next: |
+  A contact grasp that holds the bottle, then a pour that aims at the glass.
+lede: |
+  On 25 December 2026 we ran a Unitree G1 bartender scene in MuJoCo. The model is the G1 with hands from MuJoCo Menagerie. A scripted sequence reached, welded the bottle, poured, and set the bottle down. The serving glass filled to 0.72 with no spill. Every still and clip on this page is a simulation render. No learned policy was trained, and nothing was run on a real robot.
+sections:
+  - heading: The scene
+    body: |
+      The G1 stands behind a bar with bottles and glasses. The pelvis is welded to the world, so balance and walking are not simulated. The motion is scripted: inverse-kinematics waypoints for the reach, grasp, and set-down, and a recorded joint trajectory for the carry and pour.
+
+      The fingers close, then a grasp-assist weld holds the amber bottle. Finger-bottle contact is disabled. Liquid is a proxy. While the bottle is tilted mouth-down, a straight stream is drawn from the mouth. If the stream lands inside the serving glass, a visual fill rises. Otherwise the volume counts as spill. This is not a fluid solver.
+    figures:
+      - ready
+      - reach
+      - grasp
+  - heading: Nominal scripted sequence
+    body: |
+      The nominal run reached, welded, lifted, poured, and set the bottle down. Fill fraction was 0.72, spill was 0.000, the serving glass stayed upright, and the bottle was set down and released. Pour success and full success were both true. Pour success means fill fraction at least 0.45 and the serving glass upright.
+
+      The clip above is that scripted sequence.
+    figures:
+      - pour
+      - done
+  - heading: What the exploration showed
+    body: |
+      Contact-only grasps failed. With bottle-hand contact enabled and the weld never engaged, the palm hit the bottle, pushed it about 3 cm, and left it on its side. With only the finger geoms able to touch the bottle, the bottle stayed upright and was not lifted. No finger-bottle contact was recorded. Until the hand collision setup produces a contact grasp, the weld is what holds the bottle.
+
+      Pour hold time changed the fill. The nominal pour holds the tilted bottle for 1.8 s. A 0.8 s hold filled to 0.32 and did not count as pour success. A 3.4 s hold filled to 1.00 with spill 0.198. The pour-success flag still marked that overfill as successful, because the flag does not penalize spill.
+
+      The scripted pour path is fixed relative to the glass's nominal spot. Serving-glass offsets of a few centimeters toward the robot tipped the glass. Offsets away from the robot made the stream miss. The bottle itself could move 3 cm and the pour still filled to 0.72.
+
+      After a normal pour, releasing the weld and opening the fingers while the bottle was still over the glass dropped the bottle. It ended lying on the counter. The serving glass stayed upright.
+
+      A green bottle moved to the amber bottle's spot was picked up, poured to 0.72 with no spill, and set back near its start. On the return, the neighboring pint glass was knocked over. A clear bottle at the same spot poured and left all three glasses upright.
+    figures:
+      - contact-fail
+      - green-bottle
+  - heading: What is not done
+    body: |
+      No learned policy was trained. The grasp is a weld, not a contact grasp. Liquid is a proxy. The pelvis is welded. Object poses are read from the simulator.
+
+      Next: a contact grasp that holds the bottle, then a pour that aims at the glass.
+    clips: []
+clips:
+  - id: pour-sequence
+    title: Pour sequence
+    src: ../../media/pow/4-g1-bartender-pour-sequence
+    kind: scripted
+    hero: true
+    label: "Simulation render. Scripted reach, weld-assist grasp, pour, and set-down. Liquid is a proxy. Not a learned policy."
+    credit: "Simulation · MuJoCo · Unitree G1 from MuJoCo Menagerie · scripted. Grasp-assist weld. Liquid proxy, not a fluid solver. Pelvis welded. Fill 0.72, spill 0.000."
+figures:
+  - id: ready
+    src: ../../media/pow/4-g1-bartender-ready.jpg
+    alt: "Simulation render of a Unitree G1 standing behind a bar with bottles and glasses."
+    caption: "Ready behind the bar. Simulation render · scripted."
+    width: 1280
+    height: 720
+  - id: reach
+    src: ../../media/pow/4-g1-bartender-reach.jpg
+    alt: "Simulation render of the G1 reaching toward the amber bottle."
+    caption: "Reaching for the amber bottle. Simulation render · scripted."
+    width: 1280
+    height: 720
+  - id: grasp
+    src: ../../media/pow/4-g1-bartender-grasp.jpg
+    alt: "Simulation render of the G1 hand closing around the amber bottle."
+    caption: "Fingers close on the amber bottle. The hold is a grasp-assist weld, not a contact grasp. Simulation render · scripted."
+    width: 1280
+    height: 720
+  - id: pour
+    src: ../../media/pow/4-g1-bartender-pour.jpg
+    alt: "Simulation render of the G1 pouring from the amber bottle into the serving glass."
+    caption: "Pouring into the serving glass. Liquid is a proxy, not a fluid solver. Simulation render · scripted."
+    width: 1280
+    height: 720
+  - id: done
+    src: ../../media/pow/4-g1-bartender-done.jpg
+    alt: "Simulation render of the filled serving glass with the amber bottle set back on the bar."
+    caption: "Finished pour, bottle set down. Fill 0.72, spill 0.000. Simulation render · scripted."
+    width: 1280
+    height: 720
+  - id: contact-fail
+    src: ../../media/pow/4-g1-bartender-contact-fail.jpg
+    alt: "Simulation render of a contact-only grasp that left the amber bottle lying on the bar."
+    caption: "Contact-only grasp, weld never engaged. The bottle ended on its side and was not lifted. Simulation render · scripted."
+    width: 1280
+    height: 720
+  - id: green-bottle
+    src: ../../media/pow/4-g1-bartender-green-bottle.jpg
+    alt: "Simulation render of the green bottle set down after a pour, with a neighboring pint glass tipped over."
+    caption: "Green bottle at the amber bottle's spot. The pour filled to 0.72. The neighboring pint glass was knocked over on the return. Simulation render · scripted."
+    width: 1280
+    height: 720
+sources:
+  - path: /workspace/unitree-bartender/
+    label: "Fill, spill, and the exploration outcomes come from the 25 December 2026 MuJoCo runs. Nominal fill fraction 0.72, spill 0.000. Short hold 0.8 s filled to 0.32. Long hold 3.4 s filled to 1.00 with spill 0.198. Pour success is fill fraction at least 0.45 and the serving glass upright."
+    note: "Nominal metrics from the exploration note. Hold-time sweep and placement outcomes copied from the same note."
+draft: false
